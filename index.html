@@ -4,11 +4,35 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Launch Learning Curve</title>
+    <!-- Theme for this deployment: "standalone" or "ssl". ?theme= overrides it. -->
+    <meta name="app-theme" content="standalone" />
+    <script>
+      (() => {
+        const requested = new URLSearchParams(location.search).get('theme');
+        const deployed = document.querySelector('meta[name="app-theme"]').content;
+        const theme = ['standalone', 'ssl'].includes(requested) ? requested : deployed;
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'ssl') {
+          const fonts = document.createElement('link');
+          fonts.rel = 'stylesheet';
+          fonts.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap';
+          document.head.append(fonts);
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme-ssl.css" />
   </head>
   <body>
+    <!-- Institutional shell, shown only by the Stanford SSL theme. Placeholder mark: no Stanford logos. -->
+    <div class="inst-header">
+      <div class="wordmark"><span class="mark" aria-hidden="true">LAB<br />MARK</span>Sustainable Solutions Lab</div>
+      <nav class="inst-nav" aria-label="Lab sections (placeholder)"><span>Research</span><span>People</span><span>Publications</span><span class="on">Tools</span><span>News</span></nav>
+      <span class="burger" aria-hidden="true">☰</span>
+    </div>
     <main>
       <header>
+        <p class="eyebrow">Tools · Space launch economics</p>
         <h1>Launch Learning Curve Simulator</h1>
         <details id="about" class="about">
           <summary>About the model (Wright's Law)</summary>
@@ -230,7 +254,33 @@
         </section>
       </aside>
     </main>
+    <footer class="inst-footer"><span>Prototype prepared for the Sustainable Solutions Lab · not an official Stanford page</span><span>Modeled costs and dates, not forecasts</span></footer>
 
+    <script>
+      // Development-only theme switch (localhost or ?dev=1). It changes the theme via ?theme=.
+      (() => {
+        const params = new URLSearchParams(location.search);
+        const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+        if (params.get('dev') === '0' || (!local && params.get('dev') !== '1')) return;
+        const bar = document.createElement('div');
+        bar.className = 'seg dev-theme';
+        bar.setAttribute('role', 'group');
+        bar.setAttribute('aria-label', 'Theme (development)');
+        bar.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:10;background:var(--surface);box-shadow:0 2px 8px rgb(0 0 0 / 0.15)';
+        for (const [value, text] of [['standalone', 'Standalone'], ['ssl', 'Stanford SSL']]) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = text;
+          button.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === value));
+          button.addEventListener('click', () => {
+            params.set('theme', value);
+            location.search = params.toString();
+          });
+          bar.append(button);
+        }
+        document.body.append(bar);
+      })();
+    </script>
     <script type="module" src="src/main.js"></script>
   </body>
 </html>
