@@ -1,0 +1,125 @@
+/* Stanford SSL theme: design tokens and institutional framing over the unchanged Launch/PV markup.
+   Every rule is scoped to :root[data-theme='ssl'], so Standalone is untouched.
+   Component dimensions, breakpoints, columns, card arrangement and mobile order are inherited.
+   Colour roles:
+     Cardinal  -> institutional shell, navigation, links, selected controls, restrained accents
+     Blue      -> the learning curve, doubling dots and uncertainty fan (analytical, as in Launch)
+     Teal      -> everything target-related (as in Launch)
+     Paper     -> everything else (v1.0.2): page, chart and editors on paper, rails and the headline
+                  on a darker paper, controls on near-paper; thin rules and spacing instead of
+                  bright-white cards. Reference: the SSL Contrails tool. */
+
+.inst-header, .inst-footer, .eyebrow { display: none; }
+
+:root[data-theme='ssl'] {
+  /* Institutional */
+  --bg: #f8f8e8;            /* paper: page and shell */
+  --rail: #f1f1df;          /* paper-2: supporting rails and the headline */
+  --paper-3: #e8e8d4;       /* paper-3: buttons */
+  --field: #fcfcf4;         /* near-paper: number inputs and selects */
+  --surface: #f8f8e8;       /* analytical surfaces on paper: chart, cards, editors, dot fills, label halos */
+  --text: #181838;
+  --ink-2: #3a3a5a;
+  --muted: #5e5e74;
+  --border: #18183824;
+  --border-strong: #18183847;
+  --grid: #18183812;
+  --cardinal: #8c1515;
+  --focus: #8c1515;
+  --error: #b1040e;
+  /* Analytical (Launch palette) */
+  --accent: #2f6fdf;        /* curve, dots, fan, How sure */
+  --target: #0f766e;        /* target line, gap, marker, When */
+  --add-bg: #f8f8e8;
+  --add-border: #18183847;
+  --when-bg: #e8f1e6;       /* teal tint on paper */
+  --when-border: #9cc7bc;
+  --sure-bg: #e7ebf0;       /* blue tint on paper */
+  --sure-border: #b3c4e2;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: Inter, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Same 16px base as Standalone, in the SSL type family. */
+:root[data-theme='ssl'] body { font-family: var(--sans); }
+
+/* ---------- Institutional shell ---------- */
+:root[data-theme='ssl'] .inst-header {
+  display: flex; align-items: center; gap: 28px; height: 56px; padding: 0 24px;
+  border-bottom: 1px solid var(--border); border-top: 3px solid var(--cardinal); background: var(--bg);
+}
+:root[data-theme='ssl'] .wordmark { display: flex; align-items: center; gap: 10px; font: 500 17px/1 var(--serif); color: var(--text); }
+:root[data-theme='ssl'] .wordmark .mark {
+  width: 34px; height: 34px; border: 1px dashed var(--border-strong); display: grid; place-items: center;
+  font: 600 8px/1.1 var(--sans); color: var(--muted); text-align: center;
+}
+:root[data-theme='ssl'] .inst-nav { display: flex; gap: 22px; margin-left: auto; font-size: 13px; color: var(--ink-2); }
+:root[data-theme='ssl'] .inst-nav .on { color: var(--cardinal); font-weight: 600; box-shadow: inset 0 -2px var(--cardinal); padding-bottom: 2px; }
+:root[data-theme='ssl'] .burger { display: none; margin-left: auto; font-size: 18px; color: var(--cardinal); }
+:root[data-theme='ssl'] .inst-footer {
+  display: flex; justify-content: space-between; gap: 16px; padding: 8px 24px; border-top: 1px solid var(--border);
+  background: var(--bg); font: 500 10.5px/1.4 var(--sans); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted);
+}
+:root[data-theme='ssl'] .eyebrow {
+  display: block; flex-basis: 100%; margin: 0 0 -2px; font: 600 11px/1.3 var(--sans);
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--cardinal);
+}
+:root[data-theme='ssl'] h1 { font: 500 1.6rem/1.15 var(--serif); letter-spacing: -0.02em; }
+
+/* ---------- Surfaces: paper throughout, separated by thin rules ---------- */
+:root[data-theme='ssl'] .chart-panel,
+:root[data-theme='ssl'] .core,
+:root[data-theme='ssl'] .deeper { border-color: var(--border); border-radius: 2px; }
+:root[data-theme='ssl'] .core,
+:root[data-theme='ssl'] .deeper { background: var(--rail); }
+:root[data-theme='ssl'] .chart-panel { background: var(--surface); }
+:root[data-theme='ssl'] .section-title { color: var(--ink-2); }
+
+/* ---------- Links, disclosures, institutional controls in Cardinal ---------- */
+:root[data-theme='ssl'] .disclosure > summary,
+:root[data-theme='ssl'] .about > summary,
+:root[data-theme='ssl'] .linkbtn { color: var(--cardinal); }
+:root[data-theme='ssl'] .linkbtn { text-decoration-color: #8c151566; text-underline-offset: 3px; }
+:root[data-theme='ssl'] input[type='range'],
+:root[data-theme='ssl'] input[type='checkbox'] { accent-color: var(--cardinal); }
+:root[data-theme='ssl'] input[type='number'],
+:root[data-theme='ssl'] select { background: var(--field); border-color: var(--border-strong); border-radius: 2px; }
+:root[data-theme='ssl'] button { border-radius: 2px; border-color: var(--border-strong); }
+:root[data-theme='ssl'] #reset { background: var(--paper-3); }
+:root[data-theme='ssl'] button:hover { border-color: var(--cardinal); }
+:root[data-theme='ssl'] .seg { border-radius: 2px; border-color: var(--border-strong); }
+:root[data-theme='ssl'] .seg button[aria-pressed='true'] { background: var(--cardinal); color: #fff; }
+:root[data-theme='ssl'] .go-deeper-title,
+:root[data-theme='ssl'] .acard .plus { color: var(--cardinal); }
+
+/* ---------- Headline: same box, institutional accent and serif value ---------- */
+:root[data-theme='ssl'] .headline { background: var(--rail); border-left-color: var(--cardinal); border-radius: 2px; }
+:root[data-theme='ssl'] .headline-value { font-family: var(--serif); font-weight: 600; }
+:root[data-theme='ssl'] .chart-title { font-family: var(--serif); font-weight: 600; }
+
+/* ---------- Cards and editors: same sizes and states, analytical colours kept ---------- */
+:root[data-theme='ssl'] .acard { border-radius: 2px; }
+:root[data-theme='ssl'] .acard .card-v { font-family: var(--serif); font-weight: 600; }
+:root[data-theme='ssl'] .acard[aria-expanded='true'] { box-shadow: none; }
+:root[data-theme='ssl'] .editor { border-radius: 2px; background: var(--surface); }
+:root[data-theme='ssl'] .editor h2 { font-family: var(--serif); font-weight: 600; }
+:root[data-theme='ssl'] .readouts dd { font-family: var(--serif); }
+:root[data-theme='ssl'] .readouts dd .status { font-family: var(--sans); }
+
+/* ---------- Chart: paper plot, blue curve and fan, teal target (inherited); quieter frame ---------- */
+:root[data-theme='ssl'] #chart text { font-family: var(--sans); }
+:root[data-theme='ssl'] #chart .axis-line { stroke: var(--border-strong); }
+:root[data-theme='ssl'] #chart .axis-title { fill: var(--ink-2); }
+
+/* ---------- Responsive: inherited breakpoints; shell adapts ---------- */
+@media (max-width: 60.99rem) {
+  :root[data-theme='ssl'] .inst-nav { display: none; }
+  :root[data-theme='ssl'] .burger { display: block; }
+  :root[data-theme='ssl'] .inst-header { padding: 0 16px; height: 52px; }
+  :root[data-theme='ssl'] .inst-footer { flex-direction: column; padding: 12px 16px; }
+}
+/* Desktop workspace: shell + main fill the window; panels (incl. the analysis rail) scroll inside. */
+@media (min-width: 61rem) and (min-height: 700px) {
+  :root[data-theme='ssl'] body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  :root[data-theme='ssl'] main { height: auto; flex: 1; min-height: 0; width: 100%; }
+}
